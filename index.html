@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Abstraction in Python</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        <p style="line-height: 2.5rem;">
+            It’s been some time since we last learned about Object-Oriented Programming. Let’s quickly revise what we covered before:
+<br>We learned about:
+        </p>
+        <ul>
+            <li><b>Classes and Objects</b></li>
+            <li><b>Inheritance:</b> Allowing a child class to access and utilize the attributes and methods defined in its parent class.</li>
+            <li><b>Encapsulation:</b> Protecting data using public and private members.</li>
+        </ul>
+        <p>
+            Today, we will learn about another OOP concept, <b style="color: blueviolet;">Abstraction</b>.
+
+        </p>
+        
+
+        <h2 style="color: rgb(221, 56, 38); text-align: center;">
+            <u>Abstraction</u> 
+        </h2>
+       
+        
+
+       
+        <p>
+            In Python, abstraction refers to defining rules in a base class that all child classes must adhere to. The details of how those rules are carried out are left to the child classes.
+            <br>
+          Abstraction is achieved through the use o <b style="color: blueviolet;">abstract classes</b> and <b style="color: blueviolet;">abstract methods</b>.  
+        </p>
+        <ul>
+            <li><b style="color: blueviolet;">Abstract Class:</b><br> An abstract class is a class that defines a set of rules (methods) that all child classes must follow. It usually contains one or more abstract methods, which are declared inside the abstract class itself. You cannot create objects of an abstract class. Its main purpose is to define what must be done, leaving the details of how it’s done to the child classes.</li>
+            <li><b style="color: blueviolet;">Abstract Method:</b><br> An abstract method is a method declared inside the abstract class that has no implementation (no body). Every child class that inherits the abstract class must provide an implementation for all abstract methods.</li>
+        </ul>
+        <p>
+           <b style="color: rgb(51, 146, 114);">How do we create an abstract class and an abstract method?</b>
+            <br>In Python, abstract classes and abstract methods are created using a special module called <b style="color: blueviolet;">abc</b>, which stands for <b style="color: blueviolet;">Abstract Base Class</b>. This module provides the tools to define abstract classes and declare abstract methods that must be implemented by any child class.
+
+        </p>
+        <!-- <div style="display: flex;text-align: center;justify-content: center;">
+            <img width="70%" src="./images/1.png" alt="">
+        </div> -->
+        <br>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Creating a Payment System Using Abstraction</u></h2>
+        <p>
+            To understand the concept of abstraction better, we will create a small <b style="color: blueviolet;">Payment System</b> that uses an abstract class
+
+            <br><br><b style="color: rgb(14, 160, 177);">Step 1: Import ABC and abstractmethod</b>
+<br>We will import <b style="color: blueviolet;">ABC</b> and <b style="color: blueviolet;">abstractmethod</b> from the abc module.
+
+        </p>
+        <ul>
+            <li><b style="color: blueviolet;">ABC(Abstract Base Class)</b> is used to create abstract classes.</li>
+            <li><b style="color: blueviolet;">abstractmethod</b> is used to create abstract methods inside those classes.</li>
+            <img width="35%" src="./images/Image_1.png" alt="">
+        </ul>
+        <p>
+            <b style="color: rgb(14, 160, 177);">Step 2: Creating an Abstract class</b>
+<br>To create an abstract class in Python, the class must inherit from ABC (Abstract Base Class).
+<br>Let’s create a class named <b>Payment</b>. This class should inherit from ABC because we want it to be an abstract class. We will write <b>pass</b> inside this class for now.
+<br><img width="30%" src="./images/Image_2.png" alt="">
+
+
+<br>Now that we have created our abstract class Payment, let’s try to create an object of it and see what happens:
+<br><img width="45%" src="./images/Image_3.png" alt="">
+<br>We can create an object of this class since it has no abstract methods. 
+<br><br><b style="color: rgb(14, 160, 177);">Step 3: Methods Inside an Abstract Class</b>
+<br>Let’s explore what kind of methods an abstract class can have.
+<br>An abstract class can have two types of methods:
+<br><b style="color: blueviolet;">Abstract Methods:</b> 
+        </p>
+        <ul>
+            <li>These are methods without any implementation.</li>
+            <li>Any child class inheriting from this abstract class must provide its own implementation for these methods.</li>
+            <li>They define a “contract” that child classes must follow.</li>
+        </ul>
+        <p>
+            <b style="color: blueviolet;">Concrete (Normal) Methods:</b>
+        </p>
+        <ul>
+            <li>These are normal methods with code.</li>
+            <li>Child classes automatically inherit these methods.</li>
+            <li>They are useful for providing shared functionality to all child classes without requiring reimplementation.</li>
+        </ul>
+        <p>
+            <b style="color: rgb(14, 160, 177);">Step 4: Creating a Concrete Method in the Payment Class</b>
+<br>Let’s remove <b>pass</b> we added earlier and add a concrete method named <b>payment_info()</b> in our <b>Payment</b> class. This method will print a message like: "This is a payment system for processing transactions."
+<br><img width="45%" src="./images/Image_4.png" alt="">
+<br>Let’s create the object of the <b>Payment</b> class and call the <b>payment_info()</b> method.
+<br><img width="45%" src="./images/Image_5.png" alt="">
+<br><br><b style="color: rgb(14, 160, 177);">Step 5: Creating an Abstract Method</b>
+<br>Let’s add an abstract method inside our Payment class.
+<br>We’ll define a method named <b>make_payment()</b> that takes one parameter, <b>amount</b>, representing the payment amount. This method will have no implementation in the abstract class. Any child class that inherits from the Payment class must provide its own version of this method.
+<br>To make an abstract method, we place <b style="color: blueviolet;">@abstractmethod</b> above the method. This marks the method as abstract, meaning: “This method has no body and must be written in the child class.”
+
+
+<br>The <b>@</b> symbol in Python is used for something called a <b style="color: blueviolet;">decorator</b>.
+<br>A <b style="color: blueviolet;">decorator</b> is a way to apply special instructions to a function or method.
+<br>Right now, all you need to remember is <b>@abstractmethod</b> marks this method as abstract which means, every child class that inherits from this abstract class must write its own version of this method.
+<br><b style="color: red;">Note:</b> We’ll learn more about decorators in depth in a later class.
+<br><img width=45%" src="./images/Image_6.png" alt="">
+<br><br>Now, let’s create the object of this class and see what happens.
+<br><img width="55%" src="./images/Image_7.png" alt="">
+<br><b style="color: rgb(198, 142, 69);">This happens because our Payment class now has an abstract method. If a class has even one abstract method, you cannot make an object from it. This rule makes sure that any class that inherits from Payment must provide its version of the make_payment() method before you can create an object.</b>
+
+<br><br><b style="color: rgb(14, 160, 177);">Step 6: Creating Child Classes that Implement the Abstract Method</b>
+<br>To use our <b>Payment</b> class, we need to create child classes that inherit from it and implement the make_payment() method. Let’s create two payment types: 
+        </p>
+        <ul>
+            <li>Credit Card Payment</li>
+            <li>PayPal Payment</li>
+        </ul>
+        <p>
+            <b style="color: rgb(14, 160, 177);">Creating the CreditCardPayment Class</b>
+<br>First, let’s create a child class named <b>CreditCardPayment</b> that inherits from <b>Payment</b>. We will also add a method <b>card_details()</b> that prints the last four digits of the credit card being used.
+<br><img width="30%" src="./images/Image_8.png" alt="">
+<br><br>Let’s create the object of this class and see what happens.
+<br><img width="55%" src="./images/Image_9.png" alt="">
+<br>This happens because Python requires the child class to implement all abstract methods from the parent class.
+<br>Let’s add the mandatory make_payment method to our <b>CreditCardPayment</b> class.
+
+
+
+
+<br>The <b>make_payment()</b> method will:
+        </p>
+        <ul>
+            <li>Take the payment amount as input.</li>
+            <li>Print a message showing that the given amount has been paid using a credit card.</li>
+            <img width="35%" src="./images/Image_10.png" alt="">
+        </ul>
+        <p>
+            Now, we can create an object and call the methods payment_info(), card_details(), and make_payment().
+            <br><img width="38%" src="./images/Image_11.png" alt="">
+<br><br><b style="color: rgb(14, 160, 177);">Creating the PayPalPayment Class</b>
+<br>Now, let’s create another child class named <b>PayPalPayment</b> that inherits from Payment.
+<br>This class will have:
+
+        </p>
+        <ul>
+            <li><b>account_email():</b> A method that prints the email of the PayPal account being used.</li>
+            <li><b>make_payment():</b> The mandatory method that takes the payment amount as input and prints a message showing that the given amount has been paid using PayPal.</li>
+            <img width="40%" src="./images/Image_12.png" alt="">
+        </ul>
+        <p>
+            Now, we can create an object and call the methods payment_info(), account_email(), and make_payment()
+            <br><img width="40%" src="./images/Image_13.png" alt="">
+        </p>
+        <br>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>What We Achieved with Abstraction</u></h2>
+        <p>
+            In our example, the abstract class Payment defined a rule: every payment type must have a <b>make_payment(amount)</b> method.
+        </p>
+        <ul>
+            <li>This rule is common for all child classes.</li>
+            <li>
+                The actual implementation of that rule is left to each child class:
+                <ul>
+                    <li><b>CreditCardPayment</b> decided how a payment works with a credit card.</li>
+                    <li><b>PayPalPayment</b> decided how a payment works with PayPal.</li>
+                </ul>
+            </li>
+        </ul>
+        <p>
+          This is the essence of abstraction: the abstract class defines what must be done (the rule), while the child classes decide how it will be done (the implementation).
+<br><br>Now, it’s time for you to practice this on your own!
+  
+        </p>
+        <br>
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
